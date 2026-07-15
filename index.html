@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumina - A premium, interactive, responsive image gallery with category filtering and an immersive glassmorphic lightbox.">
+  <title>Lumina // Premium Image Gallery</title>
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./style.css">
+  
+  <!-- Icons (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Ambient background glow effects -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="gallery-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <i data-lucide="aperture"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Lumina</h1>
+          <span class="tagline">Curated Visual Journeys</span>
+        </div>
+      </div>
+      
+      <!-- Filter Category Buttons -->
+      <nav class="filter-nav" aria-label="Gallery filters">
+        <button class="filter-btn active" data-filter="all" id="btn-filter-all">
+          <i data-lucide="layers" class="btn-icon"></i>All
+        </button>
+        <button class="filter-btn" data-filter="nature" id="btn-filter-nature">
+          <i data-lucide="compass" class="btn-icon"></i>Nature
+        </button>
+        <button class="filter-btn" data-filter="architecture" id="btn-filter-architecture">
+          <i data-lucide="building" class="btn-icon"></i>Architecture
+        </button>
+        <button class="filter-btn" data-filter="animals" id="btn-filter-animals">
+          <i data-lucide="paw-print" class="btn-icon"></i>Animals
+        </button>
+        <button class="filter-btn" data-filter="scifi" id="btn-filter-scifi">
+          <i data-lucide="orbit" class="btn-icon"></i>Sci-Fi
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content: Gallery Grid -->
+    <main class="gallery-main">
+      <div id="gallery-grid" class="gallery-grid" aria-live="polite">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="gallery-footer">
+      <p>&copy; 2026 Lumina Gallery. Built with fluid transitions & glassmorphic layout.</p>
+    </footer>
+  </div>
+
+  <!-- Immersive Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image details">
+    <!-- Lightbox Backdrop -->
+    <div class="lightbox-overlay" id="lightbox-close-overlay"></div>
+    
+    <!-- Controls -->
+    <button class="lightbox-control close-btn" id="lightbox-btn-close" aria-label="Close lightbox">
+      <i data-lucide="x"></i>
+    </button>
+    <button class="lightbox-control prev-btn" id="lightbox-btn-prev" aria-label="Previous image">
+      <i data-lucide="chevron-left"></i>
+    </button>
+    <button class="lightbox-control next-btn" id="lightbox-btn-next" aria-label="Next image">
+      <i data-lucide="chevron-right"></i>
+    </button>
+    
+    <!-- Zoom Control -->
+    <button class="lightbox-control zoom-btn" id="lightbox-btn-zoom" aria-label="Zoom image">
+      <i data-lucide="zoom-in" id="zoom-icon"></i>
+    </button>
+
+    <!-- Lightbox Content Container -->
+    <div class="lightbox-content">
+      <!-- Media Frame -->
+      <div class="lightbox-media-wrapper">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img">
+        <div class="spinner" id="lightbox-loader"></div>
+      </div>
+      
+      <!-- Metadata panel -->
+      <div class="lightbox-info">
+        <div class="info-header">
+          <span class="info-category" id="lightbox-category">Category</span>
+          <h2 class="info-title" id="lightbox-title">Image Title</h2>
+        </div>
+        <p class="info-description" id="lightbox-description">
+          A description of the image content and camera specifications or visual storytelling.
+        </p>
+        <div class="info-footer">
+          <div class="meta-item">
+            <i data-lucide="maximize-2"></i>
+            <span id="lightbox-resolution">3840 x 2160</span>
+          </div>
+          <div class="meta-item">
+            <i data-lucide="calendar"></i>
+            <span id="lightbox-date">July 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
